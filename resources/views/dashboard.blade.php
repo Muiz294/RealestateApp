@@ -24,7 +24,7 @@
                         'float': 'float 4s ease-in-out infinite',
                         'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
                     },
-
+                 
                     keyframes: {
                         fadeUp: {
                             '0%': {

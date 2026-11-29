@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Property;
+use App\Models\Inquiry;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -22,6 +22,9 @@ class DashboardController extends Controller
         return $this->buyerDashboard($user);
     }
 
+    /**
+     * BUYER DASHBOARD
+     */
     private function buyerDashboard($user)
     {
         $favorites = $user->favorites()
@@ -35,7 +38,6 @@ class DashboardController extends Controller
             ->get();
 
         $favoriteCount = $favorites->count();
-
         $inquiryCount = $inquiries->count();
 
         return view('dashboard.buyer', compact(
@@ -47,6 +49,9 @@ class DashboardController extends Controller
         ));
     }
 
+    /**
+     * AGENT DASHBOARD
+     */
     private function agentDashboard($user)
     {
         $properties = $user->properties()
@@ -55,8 +60,11 @@ class DashboardController extends Controller
 
         $propertyCount = $properties->count();
 
-        $inquiries = $user->inquiries()
-            ->with('property')
+        // Get inquiries sent by buyers about this agent's properties
+        $inquiries = Inquiry::whereHas('property', function ($query) use ($user) {
+            $query->where('user_id', $user->id);
+        })
+            ->with(['property', 'user'])
             ->latest()
             ->get();
 
@@ -76,6 +84,9 @@ class DashboardController extends Controller
         ));
     }
 
+    /**
+     * DEVELOPER DASHBOARD
+     */
     private function developerDashboard($user)
     {
         $properties = $user->properties()
@@ -84,8 +95,11 @@ class DashboardController extends Controller
 
         $propertyCount = $properties->count();
 
-        $inquiries = $user->inquiries()
-            ->with('property')
+        // Get inquiries sent by buyers about this developer's properties
+        $inquiries = Inquiry::whereHas('property', function ($query) use ($user) {
+            $query->where('user_id', $user->id);
+        })
+            ->with(['property', 'user'])
             ->latest()
             ->get();
 

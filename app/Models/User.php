@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'password',
     'role',
     'whatsapp_number',
+    'profile_photo',
 ])]
 #[Hidden([
     'password',
