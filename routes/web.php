@@ -18,7 +18,34 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
+/*
+|--------------------------------------------------------------------------
+| GOOGLE SITEMAP
+|--------------------------------------------------------------------------
+*/
 
+Route::get('/sitemap.xml', function () {
+
+    $urls = [
+        url('/'),
+        url('/properties'),
+    ];
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+
+    foreach ($urls as $url) {
+        $xml .= '<url>';
+        $xml .= '<loc>' . htmlspecialchars($url, ENT_XML1, 'UTF-8') . '</loc>';
+        $xml .= '</url>';
+    }
+
+    $xml .= '</urlset>';
+
+    return response($xml, 200)
+        ->header('Content-Type', 'application/xml');
+
+})->name('sitemap');
 /*
 |--------------------------------------------------------------------------
 | PUBLIC PROPERTY ROUTES
