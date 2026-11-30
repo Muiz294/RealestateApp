@@ -1,3 +1,4 @@
+
 FROM node:24 AS frontend
 
 WORKDIR /app
