@@ -373,6 +373,311 @@
                 animation-duration: .01ms !important;
                 transition-duration: .01ms !important;
             }
+            /* ==========================================
+   RESPONSIVE DESIGN - COMFORTHOME ENTERPRISE
+========================================== */
+
+/* Prevent horizontal scrolling */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Tablets and smaller laptops */
+@media (max-width: 1024px) {
+
+    .navbar > div {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .property-card:hover {
+        transform: none;
+    }
+
+    .premium-button:hover {
+        transform: none;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 767px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    /* NAVBAR */
+
+    .navbar > div:first-child {
+        height: 70px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .navbar a {
+        max-width: 100%;
+    }
+
+    /* HERO */
+
+    .hero {
+        min-height: auto;
+        padding-top: 105px;
+        padding-bottom: 45px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 12vw, 58px);
+        line-height: 1.08;
+        overflow-wrap: break-word;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .hero .pt-24 {
+        padding-top: 0;
+    }
+
+    .hero-search {
+        margin-top: 35px;
+    }
+
+    .hero-search form {
+        width: 100%;
+    }
+
+    .hero-search form > div {
+        border-radius: 16px;
+        padding: 7px;
+    }
+
+    .hero-search input,
+    .hero-search select {
+        min-width: 0;
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .hero-search button {
+        width: 100%;
+        min-height: 54px;
+    }
+
+    .scroll-line,
+    .hero > a[href="#properties"] {
+        display: none;
+    }
+
+    .soft-orb {
+        display: none;
+    }
+
+    /* SECTION SPACING */
+
+    section {
+        scroll-margin-top: 75px;
+    }
+
+    section.py-24,
+    section.py-28,
+    section.py-32 {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    /* HEADINGS */
+
+    h2 {
+        font-size: clamp(30px, 8vw, 42px) !important;
+        line-height: 1.2 !important;
+        overflow-wrap: break-word;
+    }
+
+    /* STATISTICS */
+
+    .divide-x > div {
+        padding: 18px 8px;
+    }
+
+    /* PROPERTY CARDS */
+
+    .property-card {
+        width: 100%;
+        min-width: 0;
+        border-radius: 18px;
+    }
+
+    .property-card .image-wrapper {
+        height: 230px;
+    }
+
+    .property-card > div:last-child {
+        padding: 18px;
+    }
+
+    .property-card h3 {
+        font-size: 19px;
+        overflow-wrap: anywhere;
+    }
+
+    .property-card .flex.items-center.gap-4 {
+        flex-wrap: wrap;
+        row-gap: 10px;
+    }
+
+    .property-card .mt-6.pt-5 {
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .property-card .mt-6.pt-5 a {
+        flex-shrink: 0;
+    }
+
+    /* ABOUT SECTION */
+
+    #about .image-wrapper img {
+        height: 300px;
+    }
+
+    #about .relative.-mt-16 {
+        margin-top: -35px;
+        margin-left: 15px;
+        max-width: 240px;
+    }
+
+    /* PROFESSIONALS */
+
+    #professionals h2 {
+        font-size: 36px !important;
+    }
+
+    #professionals a {
+        max-width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    /* CONTACT */
+
+    #contact .rounded-\\[28px\\] {
+        padding: 22px;
+    }
+
+    #contact a {
+        overflow-wrap: anywhere;
+    }
+
+    /* FOOTER */
+
+    footer {
+        text-align: left;
+    }
+
+    footer .grid {
+        gap: 32px;
+    }
+
+    footer .flex-col {
+        align-items: flex-start;
+    }
+
+    /* BUTTONS */
+
+    button,
+    .premium-button,
+    a {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ANIMATIONS */
+
+    .reveal-left,
+    .reveal-right {
+        transform: translateY(20px);
+    }
+
+    .reveal-left.active,
+    .reveal-right.active {
+        transform: translateY(0);
+    }
+
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+
+    .navbar > div:first-child {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero .px-5 {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .property-card .mt-6.pt-5 a {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .property-card .mt-6.pt-5 p.text-lg {
+        font-size: 16px;
+    }
+
+    .divide-x > div {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+}
+
+/* Landscape phone screens */
+@media (max-height: 500px) and (max-width: 900px) {
+
+    .hero {
+        min-height: auto;
+        padding-top: 110px;
+        padding-bottom: 50px;
+    }
+
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
 
         }
 
